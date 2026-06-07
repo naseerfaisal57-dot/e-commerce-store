@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — AlphaShop</title>
+  <meta name="description" content="View product details, add to cart and shop at AlphaShop.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 99px; }
+    .cart-slide { transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+    @keyframes pulse-scale { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- ─── NAVBAR ───────────────────────────────── -->
+  <nav class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200">
+          <span class="text-white font-black text-base">α</span>
+        </div>
+        <span class="text-xl font-black text-gray-900">Alpha<span class="text-indigo-600">Shop</span></span>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="hidden sm:inline-flex items-center gap-2 text-sm text-gray-600 hover:text-indigo-600 font-medium transition">
+          ← Back to Shop
+        </a>
+        <span id="welcome-msg" class="hidden text-sm font-medium text-gray-700 bg-indigo-50 px-3 py-1.5 rounded-full"></span>
+        <a id="auth-btn" href="auth.html"
+          class="text-sm font-semibold text-gray-700 hover:text-indigo-600 bg-gray-100 hover:bg-indigo-50 px-4 py-2 rounded-xl transition">
+          Login
+        </a>
+        <button onclick="toggleCart()"
+          class="relative flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-semibold text-sm transition shadow-lg shadow-indigo-200 active:scale-95">
+          <span>🛒</span>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cart-count"
+            class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+    <nav class="flex items-center gap-2 text-sm text-gray-500">
+      <a href="index.html" class="hover:text-indigo-600 transition font-medium">Home</a>
+      <span class="text-gray-300">›</span>
+      <span class="text-gray-900 font-medium" id="breadcrumb-name">Product</span>
+    </nav>
+  </div>
+
+  <!-- ─── PRODUCT DETAIL ────────────────────────── -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div id="product-detail">
+      <!-- Skeleton loader -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 animate-pulse">
+        <div class="bg-gray-200 rounded-3xl aspect-square"></div>
+        <div class="space-y-6 pt-4">
+          <div class="h-4 bg-gray-200 rounded w-24"></div>
+          <div class="h-10 bg-gray-200 rounded w-3/4"></div>
+          <div class="h-6 bg-gray-200 rounded w-32"></div>
+          <div class="h-12 bg-gray-200 rounded w-48"></div>
+          <div class="space-y-3">
+            <div class="h-4 bg-gray-200 rounded"></div>
+            <div class="h-4 bg-gray-200 rounded w-5/6"></div>
+            <div class="h-4 bg-gray-200 rounded w-4/6"></div>
+          </div>
+          <div class="h-16 bg-gray-200 rounded-2xl"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ─── RELATED PRODUCTS ─────────────────────── -->
+  <section id="related-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 hidden">
+    <h2 class="text-2xl font-extrabold text-gray-900 mb-6">You Might Also Like</h2>
+    <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Loaded by JS -->
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ───────────────────────────────── -->
+  <footer class="bg-gray-900 text-white mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center">
+          <span class="text-white font-black text-xs">α</span>
+        </div>
+        <span class="font-black">AlphaShop</span>
+      </div>
+      <p class="text-gray-500 text-sm">© 2024 AlphaShop. All rights reserved.</p>
+      <a href="index.html" class="text-indigo-400 hover:text-indigo-300 text-sm font-medium transition">← Back to Shop</a>
+    </div>
+  </footer>
+
+  <!-- ─── CART SIDEBAR ─────────────────────────── -->
+  <div id="cart-sidebar"
+    class="fixed inset-y-0 right-0 w-full sm:w-96 bg-white shadow-2xl transform translate-x-full cart-slide z-50 flex flex-col hidden">
+    <div class="flex justify-between items-center p-6 border-b bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex-shrink-0">
+      <div>
+        <h3 class="text-lg font-bold">Shopping Cart</h3>
+        <p class="text-indigo-200 text-sm">Your selected items</p>
+      </div>
+      <button onclick="toggleCart()"
+        class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition text-lg font-bold">
+        ✕
+      </button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="border-t p-5 bg-gray-50 flex-shrink-0">
+      <div class="flex justify-between items-center font-bold text-gray-900 mb-1">
+        <span>Subtotal</span>
+        <span id="cart-total" class="text-xl text-indigo-600">$0.00</span>
+      </div>
+      <p class="text-xs text-gray-400 mb-4">Shipping & taxes calculated at checkout</p>
+      <button onclick="checkout()"
+        class="w-full bg-indigo-600 text-white py-4 rounded-2xl font-bold text-base hover:bg-indigo-700 active:scale-95 transition-all shadow-lg shadow-indigo-200">
+        Proceed to Checkout →
+      </button>
+      <button onclick="toggleCart()"
+        class="w-full mt-3 bg-gray-100 text-gray-700 py-3 rounded-2xl font-semibold hover:bg-gray-200 transition text-sm">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <div id="cart-backdrop" class="fixed inset-0 bg-black/40 z-40 hidden" onclick="toggleCart()"></div>
+
+  <script src="app.js"></script>
+  <script>
+    // Wire toggleCart with backdrop for this page too
+    window.toggleCart = function() {
+      const sidebar = document.getElementById('cart-sidebar');
+      const backdrop = document.getElementById('cart-backdrop');
+      const isHidden = sidebar.classList.contains('translate-x-full') || sidebar.classList.contains('hidden');
+      if (isHidden) {
+        sidebar.classList.remove('hidden');
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => sidebar.classList.remove('translate-x-full'));
+        renderCartItems();
+      } else {
+        sidebar.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+        sidebar.addEventListener('transitionend', () => sidebar.classList.add('hidden'), { once: true });
+      }
+    };
+
+    // Update breadcrumb after product loads
+    const _observer = new MutationObserver(() => {
+      const h1 = document.querySelector('#product-detail h1');
+      if (h1) {
+        document.getElementById('breadcrumb-name').textContent = h1.textContent;
+        _observer.disconnect();
+      }
+    });
+    _observer.observe(document.getElementById('product-detail'), { childList: true, subtree: true });
+  </script>
+</body>
+</html>
